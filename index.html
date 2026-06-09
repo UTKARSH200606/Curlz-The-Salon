@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curlz The Salon | Premium Hair & Beauty Studio in Nagpur</title>
+    <meta name="description" content="Curlz The Salon — Nagpur's premier hair and beauty destination. Hair styling, coloring, spa treatments, bridal packages & grooming. Located at Indora Square, Kamptee Rd. Call +91 84462 19539.">
+    <meta name="keywords" content="hair salon Nagpur, beauty parlour Nagpur, Curlz The Salon, hair styling Kamptee Road, bridal makeup Nagpur, spa treatments Nagpur, hair coloring Nagpur, best salon near me">
+    <meta name="robots" content="index, follow">
+    <meta name="geo.region" content="IN-MH">
+    <meta name="geo.placename" content="Nagpur">
+    <meta property="og:title" content="Curlz The Salon | Premium Hair & Beauty Studio in Nagpur">
+    <meta property="og:description" content="Elevate your style at Nagpur's most trusted salon. Hair styling, coloring, spa, bridal & grooming services.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_IN">
+    <link rel="canonical" href="https://curlzthesalon.com">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: { 50: '#f5f5f5', 100: '#e8e8e8', 200: '#d1d1d1', 300: '#a3a3a3', 400: '#737373', 500: '#525252', 600: '#3d3d3d', 700: '#2d2d2d', 800: '#1f1f1f', 900: '#1a1a1a' },
+                        gold: { 50: '#fdf8ef', 100: '#f9edda', 200: '#f2d8b4', 300: '#e8bc84', 400: '#d4a05a', 500: '#c9a96e', 600: '#b8944e', 700: '#9a7640', 800: '#7d5f37', 900: '#674e30' },
+                        cream: { 50: '#fefdfb', 100: '#fcf9f4', 200: '#f8f2e8' }
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        body: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        body { font-family: 'Inter', sans-serif; }
+
+        /* Scroll-triggered animations */
+        .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+        .fade-in { opacity: 0; transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .fade-in.visible { opacity: 1; }
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+        .stagger-5 { transition-delay: 0.5s; }
+
+        /* Hero parallax shimmer */
+        @keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+        .hero-shimmer::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(201,169,110,0.06) 50%, transparent 100%);
+            background-size: 200% 100%;
+            animation: shimmer 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        /* Gold line animation */
+        @keyframes expandLine { from { width: 0; } to { width: 60px; } }
+        .gold-line { width: 0; height: 2px; background: linear-gradient(90deg, #c9a96e, #d4a05a); }
+        .gold-line.visible { animation: expandLine 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        /* Smooth button hover */
+        .btn-gold {
+            background: linear-gradient(135deg, #c9a96e 0%, #b8944e 100%);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative; overflow: hidden;
+        }
+        .btn-gold::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, #d4a05a 0%, #c9a96e 100%);
+            opacity: 0; transition: opacity 0.4s ease;
+        }
+        .btn-gold:hover::before { opacity: 1; }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,169,110,0.35); }
+        .btn-gold span { position: relative; z-index: 1; }
+
+        .btn-outline {
+            border: 1.5px solid rgba(201,169,110,0.6);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .btn-outline:hover { background: rgba(201,169,110,0.1); border-color: #c9a96e; transform: translateY(-2px); }
+
+        /* Service card */
+        .service-card {
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+            border-color: rgba(201,169,110,0.3);
+        }
+        .service-card:hover .service-icon { background: linear-gradient(135deg, #c9a96e, #b8944e); color: white; }
+        .service-icon { transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        /* Accordion */
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        .accordion-content.open { max-height: 800px; }
+        .accordion-icon { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .accordion-icon.rotated { transform: rotate(180deg); }
+
+        /* Gallery masonry */
+        .gallery-item { overflow: hidden; border-radius: 12px; }
+        .gallery-item img { transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-item::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(26,26,26,0.4) 0%, transparent 50%);
+            opacity: 0; transition: opacity 0.5s ease;
+        }
+        .gallery-item:hover::after { opacity: 1; }
+
+        /* Testimonial carousel */
+        .testimonial-track { transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        /* Calendar */
+        .cal-day {
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+        .cal-day:hover:not(.disabled):not(.selected) { background: rgba(201,169,110,0.1); color: #c9a96e; }
+        .cal-day.selected { background: linear-gradient(135deg, #c9a96e, #b8944e); color: white; }
+        .cal-day.disabled { opacity: 0.3; cursor: not-allowed; }
+        .cal-day.today { border: 1.5px solid #c9a96e; }
+        .time-slot { transition: all 0.25s ease; cursor: pointer; }
+        .time-slot:hover:not(.selected) { border-color: #c9a96e; color: #c9a96e; }
+        .time-slot.selected { background: linear-gradient(135deg, #c9a96e, #b8944e); color: white; border-color: transparent; }
+
+        /* Mobile menu */
+        .mobile-menu { transform: translateX(100%); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        .mobile-menu.open { transform: translateX(0); }
+        .mobile-overlay { opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+        .mobile-overlay.open { opacity: 1; pointer-events: auto; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f5f5f5; }
+        ::-webkit-scrollbar-thumb { background: #c9a96e; border-radius: 3px; }
+
+        /* Toast notification */
+        .toast {
+            transform: translateY(100px); opacity: 0;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        /* Dot indicators */
+        .dot { transition: all 0.3s ease; }
+        .dot.active { background: #c9a96e; width: 24px; border-radius: 6px; }
+
+        /* Nav scroll state */
+        .nav-scrolled { background: rgba(255,255,255,0.97); backdrop-filter: blur(20px); box-shadow: 0 1px 20px rgba(0,0,0,0.06); }
+    </style>
+</head>
+<body class="bg-white text-charcoal-800 font-body">
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-5 md:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center transition-transform duration-500 group-hover:scale-110">
+                        <span class="font-display text-white text-sm font-semibold">C</span>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-display text-lg font-semibold tracking-wide nav-text-color transition-colors duration-500">Curlz</span>
+                        <span class="text-[9px] uppercase tracking-[0.25em] nav-subtext-color transition-colors duration-500 font-medium">The Salon</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#about" class="text-sm font-medium nav-link-color transition-colors duration-300 hover:text-gold-500">About</a>
+                    <a href="#services" class="text-sm font-medium nav-link-color transition-colors duration-300 hover:text-gold-500">Services</a>
+                    <a href="#portfolio" class="text-sm font-medium nav-link-color transition-colors duration-300 hover:text-gold-500">Portfolio</a>
+                    <a href="#reviews" class="text-sm font-medium nav-link-color transition-colors duration-300 hover:text-gold-500">Reviews</a>
+                    <a href="#contact" class="text-sm font-medium nav-link-color transition-colors duration-300 hover:text-gold-500">Contact</a>
+                </div>
+
+                <!-- CTA + Hamburger -->
+                <div class="flex items-center gap-3">
+                    <a href="#booking" class="hidden sm:inline-flex btn-gold px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider text-white">
+                        <span>Book Appointment</span>
+                    </a>
+                    <button id="menuToggle" class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 group" aria-label="Toggle menu">
+                        <span class="hamburger-line w-6 h-[1.5px] bg-current nav-text-color transition-all duration-300 origin-center"></span>
+                        <span class="hamburger-line w-6 h-[1.5px] bg-current nav-text-color transition-all duration-300"></span>
+                        <span class="hamburger-line w-4 h-[1.5px] bg-current nav-text-color transition-all duration-300 origin-center group-hover:w-6"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileOverlay" class="mobile-overlay fixed inset-0 z-40 bg-black/40 backdrop-blur-sm"></div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] z-50 bg-white shadow-2xl">
+        <div class="p-6 pt-8">
+            <div class="flex justify-end mb-10">
+                <button id="menuClose" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-charcoal-50 transition-colors" aria-label="Close menu">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="flex flex-col gap-1">
+                <a href="#about" class="mobile-nav-link block py-3.5 px-4 text-base font-medium rounded-xl hover:bg-cream-100 transition-colors">About</a>
+                <a href="#services" class="mobile-nav-link block py-3.5 px-4 text-base font-medium rounded-xl hover:bg-cream-100 transition-colors">Services</a>
+                <a href="#portfolio" class="mobile-nav-link block py-3.5 px-4 text-base font-medium rounded-xl hover:bg-cream-100 transition-colors">Portfolio</a>
+                <a href="#reviews" class="mobile-nav-link block py-3.5 px-4 text-base font-medium rounded-xl hover:bg-cream-100 transition-colors">Reviews</a>
+                <a href="#contact" class="mobile-nav-link block py-3.5 px-4 text-base font-medium rounded-xl hover:bg-cream-100 transition-colors">Contact</a>
+            </div>
+            <div class="mt-8 px-4">
+                <a href="#booking" class="mobile-nav-link btn-gold flex items-center justify-center w-full py-3.5 rounded-full text-sm font-semibold uppercase tracking-wider text-white">
+                    <span>Book Appointment</span>
+                </a>
+            </div>
+            <div class="mt-10 px-4 pt-8 border-t border-charcoal-100">
+                <p class="text-xs text-charcoal-400 uppercase tracking-wider mb-3">Get in touch</p>
+                <a href="tel:+918446219539" class="flex items-center gap-2.5 text-sm text-charcoal-600 hover:text-gold-500 transition-colors mb-2">
+                    <i data-lucide="phone" class="w-4 h-4"></i>+91 84462 19539
+                </a>
+                <p class="text-xs text-charcoal-400 mt-3">Mon – Sun: 10 AM – 10 PM</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="hero" class="relative min-h-screen flex items-center hero-shimmer overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0">
+            <img src="https://picsum.photos/seed/curlz-salon-hero/1920/1080.jpg" alt="Curlz The Salon - Premium Hair Studio" class="w-full h-full object-cover scale-105" loading="eager">
+            <div class="absolute inset-0 bg-gradient-to-r from-charcoal-900/80 via-charcoal-900/60 to-charcoal-900/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal-900/50 via-transparent to-charcoal-900/30"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-5 md:px-8 w-full py-32 md:py-0">
+            <div class="max-w-2xl">
+                <!-- Badge -->
+                <div class="fade-up inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 rounded-full px-4 py-2 mb-8">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span>
+                    <span class="text-xs font-medium text-white/80 uppercase tracking-wider">Nagpur's Premium Salon</span>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="fade-up stagger-1 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold text-white leading-[1.05] tracking-tight mb-6">
+                    Elevate Your Style at
+                    <span class="block mt-1">
+                        <span class="text-gold-400">Curlz</span> The Salon
+                    </span>
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="fade-up stagger-2 text-base sm:text-lg text-white/70 leading-relaxed max-w-lg mb-10 font-light">
+                    Where artistry meets elegance. Experience transformative hair care, curated beauty treatments, and personalized styling in the heart of Nagpur.
+                </p>
+
+                <!-- CTAs -->
+                <div class="fade-up stagger-3 flex flex-col sm:flex-row gap-4">
+                    <a href="#booking" class="btn-gold inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-sm font-semibold uppercase tracking-wider text-white">
+                        <span class="flex items-center gap-2.5"><i data-lucide="calendar" class="w-4 h-4"></i> Book Now</span>
+                    </a>
+                    <a href="#services" class="btn-outline inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-sm font-semibold uppercase tracking-wider text-white/90">
+                        Explore Services <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Trust indicators -->
+                <div class="fade-up stagger-4 flex items-center gap-6 mt-12 pt-8 border-t border-white/10">
+                    <div class="text-center">
+                        <p class="font-display text-2xl font-semibold text-white">5+</p>
+                        <p class="text-[10px] uppercase tracking-wider text-white/50 mt-0.5">Years</p>
+                    </div>
+                    <div class="w-px h-10 bg-white/15"></div>
+                    <div class="text-center">
+                        <p class="font-display text-2xl font-semibold text-white">10K+</p>
+                        <p class="text-[10px] uppercase tracking-wider text-white/50 mt-0.5">Clients</p>
+                    </div>
+                    <div class="w-px h-10 bg-white/15"></div>
+                    <div class="text-center">
+                        <p class="font-display text-2xl font-semibold text-white">4.9</p>
+                        <p class="text-[10px] uppercase tracking-wider text-white/50 mt-0.5">Rating</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 fade-in">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-white/40">Scroll</span>
+            <div class="w-5 h-8 rounded-full border border-white/20 flex items-start justify-center p-1.5">
+                <div class="w-1 h-2 bg-gold-400 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about" class="py-20 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-5 md:px-8">
+            <div class="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+                <!-- Image side -->
+                <div class="fade-up relative">
+                    <div class="relative rounded-2xl overflow-hidden aspect-[4/5]">
+                        <img src="https://picsum.photos/seed/curlz-about-interior/800/1000.jpg" alt="Curlz The Salon Interior" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <!-- Floating card -->
+                    <div class="absolute -bottom-6 -right-4 md:-right-8 bg-white rounded-2xl shadow-xl p-5 md:p-6 border border-charcoal-50">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center">
+                                <i data-lucide="award" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div>
+                                <p class="font-display text-lg font-semibold text-charcoal-900">Certified</p>
+                                <p class="text-xs text-charcoal-400">Expert Stylists</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Gold accent -->
+                    <div class="absolute -top-4 -left-4 w-24 h-24 border-2 border-gold-300/40 rounded-2xl -z-10"></div>
+                </div>
+
+                <!-- Text side -->
+                <div>
+                    <div class="fade-up flex items-center gap-3 mb-5">
+                        <div class="gold-line"></div>
+                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">Our Philosophy</span>
+                    </div>
+                    <h2 class="fade-up stagger-1 font-display text-3xl md:text-4xl lg:text-5xl font-semibold text-charcoal-900 leading-tight tracking-tight mb-6">
+                        Where Passion Meets <span class="text-gold-500">Precision</span>
+                    </h2>
+                    <p class="fade-up stagger-2 text-charcoal-500 leading-relaxed mb-6">
+                        At Curlz The Salon, we believe that great hair is the foundation of confidence. Founded with a vision to redefine beauty standards in Nagpur, our salon is a sanctuary where contemporary trends meet time-honored techniques.
+                    </p>
+                    <p class="fade-up stagger-3 text-charcoal-500 leading-relaxed mb-8">
+                        Every stylist in our team is handpicked for their artistry, technical expertise, and genuine passion for personal grooming. We use only premium, internationally sourced hair care products to deliver results that are not just beautiful, but healthy and lasting.
+                    </p>
+
+                    <!-- Feature list -->
+                    <div class="fade-up stagger-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-gold-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-gold-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-charcoal-800">Premium Products</p>
+                                <p class="text-xs text-charcoal-400 mt-0.5">Internationally sourced brands</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-gold-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="user-check" class="w-4 h-4 text-gold-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-charcoal-800">Expert Team</p>
+                                <p class="text-xs text-charcoal-400 mt-0.5">Certified & trained stylists</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-gold-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="heart" class="w-4 h-4 text-gold-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-charcoal-800">Personalized Care</p>
+                                <p class="text-xs text-charcoal-400 mt-0.5">Tailored to your unique style</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-gold-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-gold-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-charcoal-800">Hygiene First</p>
+                                <p class="text-xs text-charcoal-400 mt-0.5">Sterilized tools & clean space</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES SECTION ===== -->
+    <section id="services" class="py-20 md:py-32 bg-cream-50">
+        <div class="max-w-7xl mx-auto px-5 md:px-8">
+            <!-- Header -->
+            <div class="text-center max-w-2xl mx-auto mb-14 md:mb-20">
+                <div class="fade-up flex items-center justify-center gap-3 mb-5">
+                    <div class="gold-line"></div>
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">What We Offer</span>
+                    <div class="gold-line"></div>
+                </div>
+                <h2 class="fade-up stagger-1 font-display text-3xl md:text-4xl lg:text-5xl font-semibold text-charcoal-900 tracking-tight mb-4">
+                    Services & Pricing
+                </h2>
+                <p class="fade-up stagger-2 text-charcoal-400 leading-relaxed">
+                    Transparent pricing for all our premium services. No hidden charges — just exceptional results.
+                </p>
+            </div>
+
+            <!-- Service Category Cards (Desktop) -->
+            <div class="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+                <div class="service-card bg-white rounded-2xl p-7 cursor-pointer" onclick="toggleAccordion('hair')">
+                    <div class="service-icon w-12 h-12 rounded-xl bg-gold-50 flex items-center justify-center mb-5">
+                        <i data-lucide="scissors" class="w-5 h-5 text-gold-600"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-charcoal-900 mb-2">Hair Styling</h3>
+                    <p class="text-sm text-charcoal-400 leading-relaxed mb-4">Trendy cuts, blowouts, updos, and precision styling for every occasion.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-gold-600 font-semibold uppercase tracking-wider">From ₹299</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-charcoal-300 accordion-icon" id="icon-hair"></i>
+                    </div>
+                    <div class="accordion-content" id="accordion-hair">
+                        <div class="pt-5 mt-5 border-t border-charcoal-100 space-y-3">
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Haircut — Women</span><span class="text-sm font-semibold text-charcoal-800">₹499</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Haircut — Men</span><span class="text-sm font-semibold text-charcoal-800">₹299</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Blowout / Styling</span><span class="text-sm font-semibold text-charcoal-800">₹599</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Hair Spa & Treatment</span><span class="text-sm font-semibold text-charcoal-800">₹999</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Keratin Smoothening</span><span class="text-sm font-semibold text-charcoal-800">₹4,999</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-7 cursor-pointer" onclick="toggleAccordion('color')">
+                    <div class="service-icon w-12 h-12 rounded-xl bg-gold-50 flex items-center justify-center mb-5">
+                        <i data-lucide="palette" class="w-5 h-5 text-gold-600"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-charcoal-900 mb-2">Hair Coloring</h3>
+                    <p class="text-sm text-charcoal-400 leading-relaxed mb-4">Global color, highlights, balayage, ombré — crafted by color experts.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-gold-600 font-semibold uppercase tracking-wider">From ₹1,499</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-charcoal-300 accordion-icon" id="icon-color"></i>
+                    </div>
+                    <div class="accordion-content" id="accordion-color">
+                        <div class="pt-5 mt-5 border-t border-charcoal-100 space-y-3">
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Global Color</span><span class="text-sm font-semibold text-charcoal-800">₹2,999</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Highlights (Half Head)</span><span class="text-sm font-semibold text-charcoal-800">₹2,499</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Highlights (Full Head)</span><span class="text-sm font-semibold text-charcoal-800">₹3,999</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Balayage / Ombré</span><span class="text-sm font-semibold text-charcoal-800">₹4,999</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Root Touch-Up</span><span class="text-sm font-semibold text-charcoal-800">₹1,499</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-7 cursor-pointer" onclick="toggleAccordion('spa')">
+                    <div class="service-icon w-12 h-12 rounded-xl bg-gold-50 flex items-center justify-center mb-5">
+                        <i data-lucide="flower-2" class="w-5 h-5 text-gold-600"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-charcoal-900 mb-2">Spa Treatments</h3>
+                    <p class="text-sm text-charcoal-400 leading-relaxed mb-4">Rejuvenating facials, clean-ups, and relaxing body spa sessions.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-gold-600 font-semibold uppercase tracking-wider">From ₹699</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-charcoal-300 accordion-icon" id="icon-spa"></i>
+                    </div>
+                    <div class="accordion-content" id="accordion-spa">
+                        <div class="pt-5 mt-5 border-t border-charcoal-100 space-y-3">
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Classic Facial</span><span class="text-sm font-semibold text-charcoal-800">₹699</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Gold Facial</span><span class="text-sm font-semibold text-charcoal-800">₹1,299</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Hydra Facial</span><span class="text-sm font-semibold text-charcoal-800">₹2,499</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Clean-Up</span><span class="text-sm font-semibold text-charcoal-800">₹499</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Body Polish</span><span class="text-sm font-semibold text-charcoal-800">₹1,999</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-7 cursor-pointer" onclick="toggleAccordion('bridal')">
+                    <div class="service-icon w-12 h-12 rounded-xl bg-gold-50 flex items-center justify-center mb-5">
+                        <i data-lucide="crown" class="w-5 h-5 text-gold-600"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-charcoal-900 mb-2">Bridal Packages</h3>
+                    <p class="text-sm text-charcoal-400 leading-relaxed mb-4">Complete bridal makeovers — from mehendi to reception, we've got you.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-gold-600 font-semibold uppercase tracking-wider">From ₹9,999</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-charcoal-300 accordion-icon" id="icon-bridal"></i>
+                    </div>
+                    <div class="accordion-content" id="accordion-bridal">
+                        <div class="pt-5 mt-5 border-t border-charcoal-100 space-y-3">
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Bridal Makeup</span><span class="text-sm font-semibold text-charcoal-800">₹15,999</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Engagement Look</span><span class="text-sm font-semibold text-charcoal-800">₹9,999</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Mehendi Look</span><span class="text-sm font-semibold text-charcoal-800">₹7,999</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Reception Look</span><span class="text-sm font-semibold text-charcoal-800">₹12,999</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Complete Bridal Package</span><span class="text-sm font-semibold text-charcoal-800">₹39,999</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-7 cursor-pointer" onclick="toggleAccordion('grooming')">
+                    <div class="service-icon w-12 h-12 rounded-xl bg-gold-50 flex items-center justify-center mb-5">
+                        <i data-lucide="hand-metal" class="w-5 h-5 text-gold-600"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-charcoal-900 mb-2">Grooming</h3>
+                    <p class="text-sm text-charcoal-400 leading-relaxed mb-4">Men's grooming, beard styling, skincare, and luxury shaving experiences.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-gold-600 font-semibold uppercase tracking-wider">From ₹199</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-charcoal-300 accordion-icon" id="icon-grooming"></i>
+                    </div>
+                    <div class="accordion-content" id="accordion-grooming">
+                        <div class="pt-5 mt-5 border-t border-charcoal-100 space-y-3">
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Men's Haircut</span><span class="text-sm font-semibold text-charcoal-800">₹299</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Beard Styling</span><span class="text-sm font-semibold text-charcoal-800">₹199</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Royal Shave</span><span class="text-sm font-semibold text-charcoal-800">₹399</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Men's Facial</span><span class="text-sm font-semibold text-charcoal-800">₹799</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Complete Grooming</span><span class="text-sm font-semibold text-charcoal-800">₹1,499</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-7 cursor-pointer" onclick="toggleAccordion('nails')">
+                    <div class="service-icon w-12 h-12 rounded-xl bg-gold-50 flex items-center justify-center mb-5">
+                        <i data-lucide="gem" class="w-5 h-5 text-gold-600"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-charcoal-900 mb-2">Nails & lashes</h3>
+                    <p class="text-sm text-charcoal-400 leading-relaxed mb-4">Manicure, pedicure, nail art, lash extensions, and brow shaping.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-gold-600 font-semibold uppercase tracking-wider">From ₹399</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-charcoal-300 accordion-icon" id="icon-nails"></i>
+                    </div>
+                    <div class="accordion-content" id="accordion-nails">
+                        <div class="pt-5 mt-5 border-t border-charcoal-100 space-y-3">
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Classic Manicure</span><span class="text-sm font-semibold text-charcoal-800">₹399</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Classic Pedicure</span><span class="text-sm font-semibold text-charcoal-800">₹499</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Gel Nail Art</span><span class="text-sm font-semibold text-charcoal-800">₹899</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Lash Extensions</span><span class="text-sm font-semibold text-charcoal-800">₹1,999</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-charcoal-600">Brow Shaping & Tint</span><span class="text-sm font-semibold text-charcoal-800">₹499</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Accordion -->
+            <div class="md:hidden space-y-3">
+                <div class="bg-white rounded-2xl overflow-hidden border border-charcoal-50">
+                    <button onclick="toggleAccordion('m-hair')" class="w-full flex items-center justify-between p-5">
+                        <div class="flex items-center gap-3"><div class="service-icon w-10 h-10 rounded-lg bg-gold-50 flex items-center justify-center"><i data-lucide="scissors" class="w-4 h-4 text-gold-600"></i></div><span class="font-display text-base font-semibold text-charcoal-900">Hair Styling</span></div>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-charcoal-300 accordion-icon" id="icon-m-hair"></i>
+                    </button>
+                    <div class="accordion-content" id="accordion-m-hair">
+                        <div class="px-5 pb-5 space-y-2.5">
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Haircut — Women</span><span class="text-sm font-semibold">₹499</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Haircut — Men</span><span class="text-sm font-semibold">₹299</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Blowout / Styling</span><span class="text-sm font-semibold">₹599</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Hair Spa & Treatment</span><span class="text-sm font-semibold">₹999</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Keratin Smoothening</span><span class="text-sm font-semibold">₹4,999</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden border border-charcoal-50">
+                    <button onclick="toggleAccordion('m-color')" class="w-full flex items-center justify-between p-5">
+                        <div class="flex items-center gap-3"><div class="service-icon w-10 h-10 rounded-lg bg-gold-50 flex items-center justify-center"><i data-lucide="palette" class="w-4 h-4 text-gold-600"></i></div><span class="font-display text-base font-semibold text-charcoal-900">Hair Coloring</span></div>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-charcoal-300 accordion-icon" id="icon-m-color"></i>
+                    </button>
+                    <div class="accordion-content" id="accordion-m-color">
+                        <div class="px-5 pb-5 space-y-2.5">
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Global Color</span><span class="text-sm font-semibold">₹2,999</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Highlights (Half Head)</span><span class="text-sm font-semibold">₹2,499</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Highlights (Full Head)</span><span class="text-sm font-semibold">₹3,999</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Balayage / Ombré</span><span class="text-sm font-semibold">₹4,999</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Root Touch-Up</span><span class="text-sm font-semibold">₹1,499</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden border border-charcoal-50">
+                    <button onclick="toggleAccordion('m-spa')" class="w-full flex items-center justify-between p-5">
+                        <div class="flex items-center gap-3"><div class="service-icon w-10 h-10 rounded-lg bg-gold-50 flex items-center justify-center"><i data-lucide="flower-2" class="w-4 h-4 text-gold-600"></i></div><span class="font-display text-base font-semibold text-charcoal-900">Spa Treatments</span></div>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-charcoal-300 accordion-icon" id="icon-m-spa"></i>
+                    </button>
+                    <div class="accordion-content" id="accordion-m-spa">
+                        <div class="px-5 pb-5 space-y-2.5">
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Classic Facial</span><span class="text-sm font-semibold">₹699</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Gold Facial</span><span class="text-sm font-semibold">₹1,299</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Hydra Facial</span><span class="text-sm font-semibold">₹2,499</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Clean-Up</span><span class="text-sm font-semibold">₹499</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Body Polish</span><span class="text-sm font-semibold">₹1,999</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden border border-charcoal-50">
+                    <button onclick="toggleAccordion('m-bridal')" class="w-full flex items-center justify-between p-5">
+                        <div class="flex items-center gap-3"><div class="service-icon w-10 h-10 rounded-lg bg-gold-50 flex items-center justify-center"><i data-lucide="crown" class="w-4 h-4 text-gold-600"></i></div><span class="font-display text-base font-semibold text-charcoal-900">Bridal Packages</span></div>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-charcoal-300 accordion-icon" id="icon-m-bridal"></i>
+                    </button>
+                    <div class="accordion-content" id="accordion-m-bridal">
+                        <div class="px-5 pb-5 space-y-2.5">
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Bridal Makeup</span><span class="text-sm font-semibold">₹15,999</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Engagement Look</span><span class="text-sm font-semibold">₹9,999</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Mehendi Look</span><span class="text-sm font-semibold">₹7,999</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Reception Look</span><span class="text-sm font-semibold">₹12,999</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Complete Bridal Package</span><span class="text-sm font-semibold">₹39,999</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden border border-charcoal-50">
+                    <button onclick="toggleAccordion('m-grooming')" class="w-full flex items-center justify-between p-5">
+                        <div class="flex items-center gap-3"><div class="service-icon w-10 h-10 rounded-lg bg-gold-50 flex items-center justify-center"><i data-lucide="hand-metal" class="w-4 h-4 text-gold-600"></i></div><span class="font-display text-base font-semibold text-charcoal-900">Grooming</span></div>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-charcoal-300 accordion-icon" id="icon-m-grooming"></i>
+                    </button>
+                    <div class="accordion-content" id="accordion-m-grooming">
+                        <div class="px-5 pb-5 space-y-2.5">
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Men's Haircut</span><span class="text-sm font-semibold">₹299</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Beard Styling</span><span class="text-sm font-semibold">₹199</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Royal Shave</span><span class="text-sm font-semibold">₹399</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Men's Facial</span><span class="text-sm font-semibold">₹799</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Complete Grooming</span><span class="text-sm font-semibold">₹1,499</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden border border-charcoal-50">
+                    <button onclick="toggleAccordion('m-nails')" class="w-full flex items-center justify-between p-5">
+                        <div class="flex items-center gap-3"><div class="service-icon w-10 h-10 rounded-lg bg-gold-50 flex items-center justify-center"><i data-lucide="gem" class="w-4 h-4 text-gold-600"></i></div><span class="font-display text-base font-semibold text-charcoal-900">Nails & Lashes</span></div>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-charcoal-300 accordion-icon" id="icon-m-nails"></i>
+                    </button>
+                    <div class="accordion-content" id="accordion-m-nails">
+                        <div class="px-5 pb-5 space-y-2.5">
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Classic Manicure</span><span class="text-sm font-semibold">₹399</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Classic Pedicure</span><span class="text-sm font-semibold">₹499</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Gel Nail Art</span><span class="text-sm font-semibold">₹899</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Lash Extensions</span><span class="text-sm font-semibold">₹1,999</span></div>
+                            <div class="flex justify-between"><span class="text-sm text-charcoal-500">Brow Shaping & Tint</span><span class="text-sm font-semibold">₹499</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BOOKING SECTION ===== -->
+    <section id="booking" class="py-20 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-5 md:px-8">
+            <!-- Header -->
+            <div class="text-center max-w-2xl mx-auto mb-14 md:mb-20">
+                <div class="fade-up flex items-center justify-center gap-3 mb-5">
+                    <div class="gold-line"></div>
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">Reserve Your Slot</span>
+                    <div class="gold-line"></div>
+                </div>
+                <h2 class="fade-up stagger-1 font-display text-3xl md:text-4xl lg:text-5xl font-semibold text-charcoal-900 tracking-tight mb-4">
+                    Book an Appointment
+                </h2>
+                <p class="fade-up stagger-2 text-charcoal-400 leading-relaxed">
+                    Select your preferred date, time, and service — we'll take care of the rest.
+                </p>
+            </div>
+
+            <div class="fade-up max-w-5xl mx-auto bg-cream-50 rounded-3xl border border-charcoal-100/60 overflow-hidden shadow-sm">
+                <div class="grid lg:grid-cols-5">
+                    <!-- Calendar Side -->
+                    <div class="lg:col-span-3 p-6 md:p-8 border-b lg:border-b-0 lg:border-r border-charcoal-100/60">
+                        <!-- Calendar Header -->
+                        <div class="flex items-center justify-between mb-6">
+                            <button id="prevMonth" class="w-9 h-9 rounded-full border border-charcoal-200 flex items-center justify-center hover:border-gold-500 hover:text-gold-600 transition-colors">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                            </button>
+                            <h3 id="calMonthYear" class="font-display text-lg font-semibold text-charcoal-900"></h3>
+                            <button id="nextMonth" class="w-9 h-9 rounded-full border border-charcoal-200 flex items-center justify-center hover:border-gold-500 hover:text-gold-600 transition-colors">
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Day Labels -->
+                        <div class="grid grid-cols-7 gap-1 mb-2">
+                            <div class="text-center text-[11px] font-semibold uppercase tracking-wider text-charcoal-300 py-2">Sun</div>
+                            <div class="text-center text-[11px] font-semibold uppercase tracking-wider text-charcoal-300 py-2">Mon</div>
+                            <div class="text-center text-[11px] font-semibold uppercase tracking-wider text-charcoal-300 py-2">Tue</div>
+                            <div class="text-center text-[11px] font-semibold uppercase tracking-wider text-charcoal-300 py-2">Wed</div>
+                            <div class="text-center text-[11px] font-semibold uppercase tracking-wider text-charcoal-300 py-2">Thu</div>
+                            <div class="text-center text-[11px] font-semibold uppercase tracking-wider text-charcoal-300 py-2">Fri</div>
+                            <div class="text-center text-[11px] font-semibold uppercase tracking-wider text-charcoal-300 py-2">Sat</div>
+                        </div>
+
+                        <!-- Calendar Grid -->
+                        <div id="calGrid" class="grid grid-cols-7 gap-1"></div>
+
+                        <!-- Time Slots -->
+                        <div id="timeSlotsSection" class="mt-6 pt-6 border-t border-charcoal-100/60 hidden">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-charcoal-400 mb-3">Available Time Slots</p>
+                            <div id="timeSlots" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- Form Side -->
+                    <div class="lg:col-span-2 p-6 md:p-8 bg-white">
+                        <h3 class="font-display text-lg font-semibold text-charcoal-900 mb-5">Your Details</h3>
+                        <form id="bookingForm" class="space-y-4" novalidate>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal-400 mb-1.5">Full Name *</label>
+                                <input type="text" id="bookName" required placeholder="Your name" class="w-full px-4 py-3 rounded-xl border border-charcoal-200 text-sm focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-100 transition-all placeholder:text-charcoal-300">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal-400 mb-1.5">Phone Number *</label>
+                                <input type="tel" id="bookPhone" required placeholder="+91 XXXXX XXXXX" class="w-full px-4 py-3 rounded-xl border border-charcoal-200 text-sm focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-100 transition-all placeholder:text-charcoal-300">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal-400 mb-1.5">Service Requested *</label>
+                                <select id="bookService" required class="w-full px-4 py-3 rounded-xl border border-charcoal-200 text-sm focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-100 transition-all text-charcoal-600 appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%23a3a3a3%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M4.646%205.646a.5.5%200%200%201%20.708%200L8%208.293l2.646-2.647a.5.5%200%200%201%20.708.708l-3%203a.5.5%200%200%201-.708%200l-3-3a.5.5%200%200%201%200-.708z%22%2F%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[right_12px_center]">
+                                    <option value="">Select a service</option>
+                                    <option>Hair Styling</option>
+                                    <option>Hair Coloring</option>
+                                    <option>Spa Treatments</option>
+                                    <option>Bridal Packages</option>
+                                    <option>Grooming</option>
+                                    <option>Nails & Lashes</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal-400 mb-1.5">Preferred Stylist</label>
+                                <select id="bookStylist" class="w-full px-4 py-3 rounded-xl border border-charcoal-200 text-sm focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-100 transition-all text-charcoal-600 appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%23a3a3a3%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M4.646%205.646a.5.5%200%200%201%20.708%200L8%208.293l2.646-2.647a.5.5%200%200%201%20.708.708l-3%203a.5.5%200%200%201-.708%200l-3-3a.5.5%200%200%201%200-.708z%22%2F%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[right_12px_center]">
+                                    <option value="">No preference</option>
+                                    <option>Priya</option>
+                                    <option>Neha</option>
+                                    <option>Rohit</option>
+                                    <option>Sneha</option>
+                                </select>
+                            </div>
+
+                            <!-- Selected summary -->
+                            <div id="bookingSummary" class="hidden bg-gold-50 rounded-xl p-4 border border-gold-200/50">
+                                <p class="text-[10px] uppercase tracking-wider text-gold-700 font-semibold mb-1.5">Selected Slot</p>
+                                <p id="summaryDate" class="text-sm font-medium text-charcoal-800"></p>
+                                <p id="summaryTime" class="text-sm text-charcoal-500"></p>
+                            </div>
+
+                            <button type="submit" class="btn-gold w-full py-3.5 rounded-xl text-sm font-semibold uppercase tracking-wider text-white mt-2">
+                                <span>Confirm Booking</span>
+                            </button>
+                            <p class="text-[11px] text-charcoal-300 text-center">We'll confirm your appointment via phone call</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <!-- Placeholder note for developers -->
+            <p class="text-center text-[11px] text-charcoal-300 mt-6">💡 Developer Note: Replace this form with Calendly/Fresha widget or connect to a booking API for production.</p>
+        </div>
+    </section>
+
+    <!-- ===== PORTFOLIO / LOOKBOOK ===== -->
+    <section id="portfolio" class="py-20 md:py-32 bg-charcoal-900 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-5 md:px-8">
+            <!-- Header -->
+            <div class="text-center max-w-2xl mx-auto mb-14 md:mb-20">
+                <div class="fade-up flex items-center justify-center gap-3 mb-5">
+                    <div class="gold-line !bg-gradient-to-r from-gold-400 to-gold-600"></div>
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">Our Work</span>
+                    <div class="gold-line !bg-gradient-to-r from-gold-600 to-gold-400"></div>
+                </div>
+                <h2 class="fade-up stagger-1 font-display text-3xl md:text-4xl lg:text-5xl font-semibold text-white tracking-tight mb-4">
+                    Style Lookbook
+                </h2>
+                <p class="fade-up stagger-2 text-charcoal-400 leading-relaxed">
+                    A glimpse into the transformations we create every day.
+                </p>
+            </div>
+
+            <!-- Masonry Grid -->
+            <div class="columns-2 md:columns-3 lg:columns-4 gap-3 md:gap-4 space-y-3 md:space-y-4">
+                <div class="gallery-item relative break-inside-avoid fade-up">
+                    <img src="https://picsum.photos/seed/curlz-look1/600/800.jpg" alt="Trendy layered haircut" class="w-full rounded-xl" loading="lazy">
+                </div>
+                <div class="gallery-item relative break-inside-avoid fade-up stagger-1">
+                    <img src="https://picsum.photos/seed/curlz-look2/600/500.jpg" alt="Balayage hair color" class="w-full rounded-xl" loading="lazy">
+                </div>
+                <div class="gallery-item relative break-inside-avoid fade-up stagger-2">
+                    <img src="https://picsum.photos/seed/curlz-look3/600/700.jpg" alt="Bridal updo hairstyle" class="w-full rounded-xl" loading="lazy">
+                </div>
+                <div class="gallery-item relative break-inside-avoid fade-up stagger-3">
+                    <img src="https://picsum.photos/seed/curlz-look4/600/600.jpg" alt="Men's fade haircut" class="w-full rounded-xl" loading="lazy">
+                </div>
+                <div class="gallery-item relative break-inside-avoid fade-up">
+                    <img src="https://picsum.photos/seed/curlz-look5/600/900.jpg" alt="Hair transformation before after" class="w-full rounded-xl" loading="lazy">
+                </div>
+                <div class="gallery-item relative break-inside-avoid fade-up stagger-1">
+                    <img src="https://picsum.photos/seed/curlz-look6/600/550.jpg" alt="Highlighted waves" class="w-full rounded-xl" loading="lazy">
+                </div>
+                <div class="gallery-item relative break-inside-avoid fade-up stagger-2">
+                    <img src="https://picsum.photos/seed/curlz-look7/600/750.jpg" alt="Keratin treatment result" class="w-full rounded-xl" loading="lazy">
+                </div>
+                <div class="gallery-item relative break-inside-avoid fade-up stagger-3">
+                    <img src="https://picsum.photos/seed/curlz-look8/600/650.jpg" alt="Party hairstyle" class="w-full rounded-xl" loading="lazy">
+                </div>
+                <div class="gallery-item relative break-inside-avoid fade-up">
+                    <img src="https://picsum.photos/seed/curlz-look9/600/480.jpg" alt="Nail art design" class="w-full rounded-xl" loading="lazy">
+                </div>
+                <div class="gallery-item relative break-inside-avoid fade-up stagger-1">
+                    <img src="https://picsum.photos/seed/curlz-look10/600/850.jpg" alt="Bridal makeover" class="w-full rounded-xl" loading="lazy">
+                </div>
+                <div class="gallery-item relative break-inside-avoid fade-up stagger-2">
+                    <img src="https://picsum.photos/seed/curlz-look11/600/580.jpg" alt="Ombré color effect" class="w-full rounded-xl" loading="lazy">
+                </div>
+                <div class="gallery-item relative break-inside-avoid fade-up stagger-3">
+                    <img src="https://picsum.photos/seed/curlz-look12/600/720.jpg" alt="Blowout styling" class="w-full rounded-xl" loading="lazy">
+                </div>
+            </div>
+
+            <!-- Social CTA -->
+            <div class="fade-up text-center mt-12">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 btn-outline px-6 py-3 rounded-full text-sm font-medium text-white/80 border-white/15 hover:border-gold-500 hover:text-gold-400 hover:bg-gold-500/5">
+                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                    See More on Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section id="reviews" class="py-20 md:py-32 bg-cream-50 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-5 md:px-8">
+            <!-- Header -->
+            <div class="text-center max-w-2xl mx-auto mb-14 md:mb-20">
+                <div class="fade-up flex items-center justify-center gap-3 mb-5">
+                    <div class="gold-line"></div>
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">Client Love</span>
+                    <div class="gold-line"></div>
+                </div>
+                <h2 class="fade-up stagger-1 font-display text-3xl md:text-4xl lg:text-5xl font-semibold text-charcoal-900 tracking-tight mb-4">
+                    What Our Clients Say
+                </h2>
+            </div>
+
+            <!-- Carousel -->
+            <div class="fade-up max-w-4xl mx-auto">
+                <div class="overflow-hidden rounded-3xl">
+                    <div id="testimonialTrack" class="testimonial-track flex">
+                        <!-- Testimonial 1 -->
+                        <div class="w-full flex-shrink-0 px-4 md:px-12">
+                            <div class="bg-white rounded-2xl p-8 md:p-12 text-center shadow-sm border border-charcoal-50">
+                                <div class="flex justify-center gap-1 mb-6">
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                </div>
+                                <p class="font-display text-lg md:text-xl text-charcoal-700 leading-relaxed italic mb-8">"Absolutely the best salon in Nagpur! Priya understood exactly what I wanted for my balayage. The results were stunning — better than what I saw on Pinterest. The ambiance is so relaxing too!"</p>
+                                <div class="flex items-center justify-center gap-3">
+                                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-gold-300 to-gold-500 flex items-center justify-center text-white font-semibold text-sm">AS</div>
+                                    <div class="text-left">
+                                        <p class="text-sm font-semibold text-charcoal-800">Ananya Sharma</p>
+                                        <p class="text-xs text-charcoal-400">Regular Client</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Testimonial 2 -->
+                        <div class="w-full flex-shrink-0 px-4 md:px-12">
+                            <div class="bg-white rounded-2xl p-8 md:p-12 text-center shadow-sm border border-charcoal-50">
+                                <div class="flex justify-center gap-1 mb-6">
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                </div>
+                                <p class="font-display text-lg md:text-xl text-charcoal-700 leading-relaxed italic mb-8">"Got my bridal makeup done from Curlz and I couldn't have been happier. Every function — mehendi, sangeet, wedding — they nailed the look. My photos turned out magazine-worthy!"</p>
+                                <div class="flex items-center justify-center gap-3">
+                                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-gold-300 to-gold-500 flex items-center justify-center text-white font-semibold text-sm">PD</div>
+                                    <div class="text-left">
+                                        <p class="text-sm font-semibold text-charcoal-800">Pooja Deshmukh</p>
+                                        <p class="text-xs text-charcoal-400">Bridal Client</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Testimonial 3 -->
+                        <div class="w-full flex-shrink-0 px-4 md:px-12">
+                            <div class="bg-white rounded-2xl p-8 md:p-12 text-center shadow-sm border border-charcoal-50">
+                                <div class="flex justify-center gap-1 mb-6">
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                </div>
+                                <p class="font-display text-lg md:text-xl text-charcoal-700 leading-relaxed italic mb-8">"As a guy, I was hesitant to try a new place, but Rohit gave me the cleanest fade I've ever had. The royal shave experience is something else entirely. Highly recommend!"</p>
+                                <div class="flex items-center justify-center gap-3">
+                                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-gold-300 to-gold-500 flex items-center justify-center text-white font-semibold text-sm">VK</div>
+                                    <div class="text-left">
+                                        <p class="text-sm font-semibold text-charcoal-800">Vikram Kulkarni</p>
+                                        <p class="text-xs text-charcoal-400">Grooming Client</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Testimonial 4 -->
+                        <div class="w-full flex-shrink-0 px-4 md:px-12">
+                            <div class="bg-white rounded-2xl p-8 md:p-12 text-center shadow-sm border border-charcoal-50">
+                                <div class="flex justify-center gap-1 mb-6">
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                </div>
+                                <p class="font-display text-lg md:text-xl text-charcoal-700 leading-relaxed italic mb-8">"I've been coming to Curlz for over 2 years now. The keratin treatment completely transformed my frizzy hair. The staff remembers your preferences — it feels like visiting family!"</p>
+                                <div class="flex items-center justify-center gap-3">
+                                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-gold-300 to-gold-500 flex items-center justify-center text-white font-semibold text-sm">MT</div>
+                                    <div class="text-left">
+                                        <p class="text-sm font-semibold text-charcoal-800">Meera Tiwari</p>
+                                        <p class="text-xs text-charcoal-400">Loyal Client</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Testimonial 5 -->
+                        <div class="w-full flex-shrink-0 px-4 md:px-12">
+                            <div class="bg-white rounded-2xl p-8 md:p-12 text-center shadow-sm border border-charcoal-50">
+                                <div class="flex justify-center gap-1 mb-6">
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-gold-400 text-gold-400"></i>
+                                </div>
+                                <p class="font-display text-lg md:text-xl text-charcoal-700 leading-relaxed italic mb-8">"The hydra facial here is unreal! My skin was glowing for weeks after. Clean facility, professional team, and they never push unnecessary services. Truly premium quality at fair prices."</p>
+                                <div class="flex items-center justify-center gap-3">
+                                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-gold-300 to-gold-500 flex items-center justify-center text-white font-semibold text-sm">RJ</div>
+                                    <div class="text-left">
+                                        <p class="text-sm font-semibold text-charcoal-800">Ritu Joshi</p>
+                                        <p class="text-xs text-charcoal-400">Spa Client</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dots -->
+                <div class="flex justify-center gap-2 mt-8">
+                    <button class="dot w-2.5 h-2.5 rounded-full bg-charcoal-200 active" data-index="0" aria-label="Testimonial 1"></button>
+                    <button class="dot w-2.5 h-2.5 rounded-full bg-charcoal-200" data-index="1" aria-label="Testimonial 2"></button>
+                    <button class="dot w-2.5 h-2.5 rounded-full bg-charcoal-200" data-index="2" aria-label="Testimonial 3"></button>
+                    <button class="dot w-2.5 h-2.5 rounded-full bg-charcoal-200" data-index="3" aria-label="Testimonial 4"></button>
+                    <button class="dot w-2.5 h-2.5 rounded-full bg-charcoal-200" data-index="4" aria-label="Testimonial 5"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA BANNER ===== -->
+    <section class="relative py-20 md:py-28 overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://picsum.photos/seed/curlz-cta-bg/1920/600.jpg" alt="" class="w-full h-full object-cover" loading="lazy">
+            <div class="absolute inset-0 bg-charcoal-900/80"></div>
+        </div>
+        <div class="relative z-10 max-w-3xl mx-auto px-5 md:px-8 text-center">
+            <h2 class="fade-up font-display text-3xl md:text-4xl lg:text-5xl font-semibold text-white tracking-tight mb-5">
+                Ready for Your <span class="text-gold-400">Transformation?</span>
+            </h2>
+            <p class="fade-up stagger-1 text-white/60 leading-relaxed mb-8 max-w-lg mx-auto">
+                Walk in with confidence, walk out with style. Book your appointment today and let our experts craft your perfect look.
+            </p>
+            <div class="fade-up stagger-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#booking" class="btn-gold inline-flex items-center gap-2.5 px-8 py-4 rounded-full text-sm font-semibold uppercase tracking-wider text-white">
+                    <span class="flex items-center gap-2.5"><i data-lucide="calendar" class="w-4 h-4"></i> Book Now</span>
+                </a>
+                <a href="tel:+918446219539" class="btn-outline inline-flex items-center gap-2.5 px-8 py-4 rounded-full text-sm font-semibold uppercase tracking-wider text-white/90 border-white/20 hover:border-gold-500 hover:text-gold-400">
+                    <i data-lucide="phone" class="w-4 h-4"></i> Call Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER & CONTACT ===== -->
+    <footer id="contact" class="bg-charcoal-900 pt-20 md:pt-28 pb-8">
+        <div class="max-w-7xl mx-auto px-5 md:px-8">
+            <!-- Top section -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-8 mb-16">
+                <!-- Brand -->
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-2.5 mb-5">
+                        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center">
+                            <span class="font-display text-white text-sm font-semibold">C</span>
+                        </div>
+                        <div class="flex flex-col leading-none">
+                            <span class="font-display text-lg font-semibold tracking-wide text-white">Curlz</span>
+                            <span class="text-[9px] uppercase tracking-[0.25em] text-charcoal-400 font-medium">The Salon</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-charcoal-400 leading-relaxed mb-6">
+                        Nagpur's premier destination for contemporary hair styling, beauty treatments, and personalized grooming.
+                    </p>
+                    <!-- Social Links -->
+                    <div class="flex gap-3">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full border border-charcoal-700 flex items-center justify-center text-charcoal-400 hover:border-gold-500 hover:text-gold-500 transition-all duration-300" aria-label="Instagram">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full border border-charcoal-700 flex items-center justify-center text-charcoal-400 hover:border-gold-500 hover:text-gold-500 transition-all duration-300" aria-label="Facebook">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://wa.me/918446219539" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full border border-charcoal-700 flex items-center justify-center text-charcoal-400 hover:border-gold-500 hover:text-gold-500 transition-all duration-300" aria-label="WhatsApp">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal-400 mb-5">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#about" class="text-sm text-charcoal-300 hover:text-gold-500 transition-colors">About Us</a></li>
+                        <li><a href="#services" class="text-sm text-charcoal-300 hover:text-gold-500 transition-colors">Services & Pricing</a></li>
+                        <li><a href="#portfolio" class="text-sm text-charcoal-300 hover:text-gold-500 transition-colors">Portfolio</a></li>
+                        <li><a href="#reviews" class="text-sm text-charcoal-300 hover:text-gold-500 transition-colors">Client Reviews</a></li>
+                        <li><a href="#booking" class="text-sm text-charcoal-300 hover:text-gold-500 transition-colors">Book Appointment</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal-400 mb-5">Contact Us</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-gold-500 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-sm text-charcoal-300 leading-relaxed">Indora Square, Kamla Towers, Besides Jaswant Inox, Kamptee Rd, below Axis Bank, Buddha Nagar, Balabhaupeth, Nagpur – 440017</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-4 h-4 text-gold-500 flex-shrink-0"></i>
+                            <a href="tel:+918446219539" class="text-sm text-charcoal-300 hover:text-gold-500 transition-colors">+91 84462 19539</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="clock" class="w-4 h-4 text-gold-500 flex-shrink-0"></i>
+                            <span class="text-sm text-charcoal-300">Mon – Sun: 10:00 AM – 10:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Map -->
+                <div class="lg:col-span-1">
+                    <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal-400 mb-5">Find Us</h4>
+                    <div class="rounded-xl overflow-hidden border border-charcoal-700 aspect-square">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3742.0!2d79.1!3d21.15!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sIndora+Square+Kamptee+Road+Nagpur!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                            width="100%" height="100%" style="border:0; filter: invert(0.9) hue-rotate(180deg) brightness(0.8) contrast(1.1);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Curlz The Salon Location">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom bar -->
+            <div class="border-t border-charcoal-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-charcoal-500">&copy; 2025 Curlz The Salon. All rights reserved.</p>
+                <p class="text-xs text-charcoal-600">Crafted with care in Nagpur</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== TOAST NOTIFICATION ===== -->
+    <div id="toast" class="toast fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] bg-charcoal-800 text-white px-6 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 text-sm">
+        <i data-lucide="check-circle" class="w-5 h-5 text-green-400 flex-shrink-0"></i>
+        <span id="toastMessage">Booking request submitted!</span>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ========== NAVIGATION ==========
+        const navbar = document.getElementById('navbar');
+        const menuToggle = document.getElementById('menuToggle');
+        const menuClose = document.getElementById('menuClose');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function updateNavColors() {
+            const scrolled = window.scrollY > 80;
+            navbar.classList.toggle('nav-scrolled', scrolled);
+
+            const textColor = scrolled ? 'text-charcoal-900' : 'text-white';
+            const subColor = scrolled ? 'text-charcoal-400' : 'text-white/60';
+            const linkColor = scrolled ? 'text-charcoal-600' : 'text-white/80';
+
+            document.querySelectorAll('.nav-text-color').forEach(el => {
+                el.classList.remove('text-charcoal-900', 'text-white');
+                el.classList.add(textColor);
+            });
+            document.querySelectorAll('.nav-subtext-color').forEach(el => {
+                el.classList.remove('text-charcoal-400', 'text-white/60');
+                el.classList.add(subColor);
+            });
+            document.querySelectorAll('.nav-link-color').forEach(el => {
+                el.classList.remove('text-charcoal-600', 'text-white/80');
+                el.classList.add(linkColor);
+            });
+
+            // Hamburger lines color
+            document.querySelectorAll('.hamburger-line').forEach(el => {
+                el.classList.remove('text-charcoal-900', 'text-white');
+                el.classList.add(textColor);
+            });
+        }
+
+        function openMenu() {
+            mobileMenu.classList.add('open');
+            mobileOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMenu() {
+            mobileMenu.classList.remove('open');
+            mobileOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        menuToggle.addEventListener('click', openMenu);
+        menuClose.addEventListener('click', closeMenu);
+        mobileOverlay.addEventListener('click', closeMenu);
+        mobileNavLinks.forEach(link => link.addEventListener('click', closeMenu));
+        window.addEventListener('scroll', updateNavColors);
+        updateNavColors();
+
+        // ========== SCROLL ANIMATIONS ==========
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -40px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up, .fade-in, .gold-line').forEach(el => observer.observe(el));
+
+        // ========== SERVICE ACCORDION ==========
+        function toggleAccordion(id) {
+            const content = document.getElementById('accordion-' + id);
+            const icon = document.getElementById('icon-' + id);
+            const isOpen = content.classList.contains('open');
+
+            // Close all in same view
+            const parent = content.closest('.md\\:grid, .md\\:hidden');
+            if (parent) {
+                parent.querySelectorAll('.accordion-content').forEach(el => el.classList.remove('open'));
+                parent.querySelectorAll('.accordion-icon').forEach(el => el.classList.remove('rotated'));
+            }
+
+            if (!isOpen) {
+                content.classList.add('open');
+                icon.classList.add('rotated');
+            }
+        }
+
+        // ========== CALENDAR ==========
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+        let selectedDate = null;
+        let selectedTime = null;
+
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        const timeSlots = ['10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM', '12:00 PM', '12:30 PM', '1:00 PM', '2:00 PM', '2:30 PM', '3:00 PM', '3:30 PM', '4:00 PM', '4:30 PM', '5:00 PM', '5:30 PM', '6:00 PM', '6:30 PM', '7:00 PM', '7:30 PM', '8:00 PM', '8:30 PM', '9:00 PM', '9:30 PM'];
+
+        function renderCalendar() {
+            const grid = document.getElementById('calGrid');
+            const label = document.getElementById('calMonthYear');
+            label.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            let html = '';
+
+            // Empty cells before first day
+            for (let i = 0; i < firstDay; i++) {
+                html += '<div></div>';
+            }
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const date = new Date(currentYear, currentMonth, d);
+                const isPast = date < today;
+                const isToday = date.getTime() === today.getTime();
+                const isSelected = selectedDate && date.getTime() === selectedDate.getTime();
+                const isSunday = date.getDay() === 0;
+
+                let classes = 'cal-day w-full aspect-square rounded-xl flex items-center justify-center text-sm font-medium';
+                if (isPast || isSunday) classes += ' disabled';
+                if (isToday) classes += ' today';
+                if (isSelected) classes += ' selected';
+
+                html += `<div class="${classes}" data-date="${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}" onclick="${(!isPast && !isSunday) ? `selectDate(${currentYear}, ${currentMonth}, ${d})` : ''}">${d}</div>`;
+            }
+
+            grid.innerHTML = html;
+        }
+
+        function selectDate(y, m, d) {
+            selectedDate = new Date(y, m, d);
+            selectedTime = null;
+            renderCalendar();
+            renderTimeSlots();
+            document.getElementById('timeSlotsSection').classList.remove('hidden');
+            updateSummary();
+        }
+
+        function renderTimeSlots() {
+            const container = document.getElementById('timeSlots');
+            // Randomly mark a few as unavailable for realism
+            const unavailable = new Set();
+            const seed = selectedDate ? selectedDate.getDate() : 1;
+            for (let i = 0; i < 5; i++) {
+                unavailable.add((seed * 3 + i * 7) % timeSlots.length);
+            }
+
+            container.innerHTML = timeSlots.map((t, i) => {
+                const isUnavailable = unavailable.has(i);
+                const isSelected = selectedTime === t;
+                let cls = 'time-slot py-2.5 px-2 rounded-lg border text-xs font-medium text-center';
+                if (isUnavailable) cls += ' border-charcoal-100 text-charcoal-200 cursor-not-allowed line-through';
+                else if (isSelected) cls += ' selected border-transparent';
+                else cls += ' border-charcoal-200 text-charcoal-600';
+                return `<div class="${cls}" ${!isUnavailable ? `onclick="selectTime('${t}')"` : ''}>${t}</div>`;
+            }).join('');
+        }
+
+        function selectTime(t) {
+            selectedTime = t;
+            renderTimeSlots();
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const summary = document.getElementById('bookingSummary');
+            if (selectedDate && selectedTime) {
+                summary.classList.remove('hidden');
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                document.getElementById('summaryDate').textContent = selectedDate.toLocaleDateString('en-IN', options);
+                document.getElementById('summaryTime').textContent = selectedTime;
+            } else {
+                summary.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('prevMonth').addEventListener('click', () => {
+            currentMonth--;
+            if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+            renderCalendar();
+        });
+        document.getElementById('nextMonth').addEventListener('click', () => {
+            currentMonth++;
+            if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+            renderCalendar();
+        });
+
+        renderCalendar();
+
+        // ========== BOOKING FORM ==========
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('bookName').value.trim();
+            const phone = document.getElementById('bookPhone').value.trim();
+            const service = document.getElementById('bookService').value;
+
+            if (!name || !phone || !service) {
+                showToast('Please fill in all required fields.', 'error');
+                return;
+            }
+            if (!selectedDate || !selectedTime) {
+                showToast('Please select a date and time slot.', 'error');
+                return;
+            }
+
+            // Placeholder: In production, send to API / Calendly / Fresha
+            console.log('Booking submitted:', { name, phone, service, stylist: document.getElementById('bookStylist').value, date: selectedDate, time: selectedTime });
+            showToast('Booking request submitted! We\'ll call you to confirm.', 'success');
+            this.reset();
+            selectedDate = null;
+            selectedTime = null;
+            document.getElementById('timeSlotsSection').classList.add('hidden');
+            document.getElementById('bookingSummary').classList.add('hidden');
+            renderCalendar();
+        });
+
+        // ========== TOAST ==========
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toastMessage');
+            const iconEl = toast.querySelector('[data-lucide]');
+
+            msgEl.textContent = message;
+            if (type === 'error') {
+                iconEl.classList.remove('text-green-400');
+                iconEl.classList.add('text-red-400');
+            } else {
+                iconEl.classList.remove('text-red-400');
+                iconEl.classList.add('text-green-400');
+            }
+
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 4000);
+        }
+
+        // ========== TESTIMONIAL CAROUSEL ==========
+        const track = document.getElementById('testimonialTrack');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+        const totalSlides = 5;
+
+        function goToSlide(index) {
+            currentSlide = index;
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+        }
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => goToSlide(parseInt(dot.dataset.index)));
+        });
+
+        // Auto-play
+        let autoPlay = setInterval(() => {
+            goToSlide((currentSlide + 1) % totalSlides);
+        }, 5000);
+
+        // Pause on hover
+        track.closest('.max-w-4xl').addEventListener('mouseenter', () => clearInterval(autoPlay));
+        track.closest('.max-w-4xl').addEventListener('mouseleave', () => {
+            autoPlay = setInterval(() => goToSlide((currentSlide + 1) % totalSlides), 5000);
+        });
+
+        // Touch swipe for carousel
+        let touchStartX = 0;
+        let touchEndX = 0;
+        track.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+        track.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0 && currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
+                else if (diff < 0 && currentSlide > 0) goToSlide(currentSlide - 1);
+            }
+        }, { passive: true });
+
+        // ========== SMOOTH SCROLL OFFSET ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    const offset = 80;
+                    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+
+    <!-- Structured Data for Local SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "HairSalon",
+        "name": "Curlz The Salon",
+        "image": "https://picsum.photos/seed/curlz-salon-hero/1200/630.jpg",
+        "url": "https://curlzthesalon.com",
+        "telephone": "+918446219539",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Indora Square, Kamla Towers, Besides Jaswant Inox, Kamptee Rd, below Axis Bank, Buddha Nagar, Balabhaupeth",
+            "addressLocality": "Nagpur",
+            "addressRegion": "Maharashtra",
+            "postalCode": "440017",
+            "addressCountry": "IN"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "21.15",
+            "longitude": "79.10"
+        },
+        "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+            "opens": "10:00",
+            "closes": "22:00"
+        },
+        "priceRange": "₹₹",
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "reviewCount": "520"
+        }
+    }
+    </script>
+</body>
+</html>
